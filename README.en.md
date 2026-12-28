@@ -1,17 +1,36 @@
-# road-litter-detection
+# Road Litter Detection
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**YOLO11 experiments for road litter recognition.**
+Compare four YOLO11 experiments on 17 road litter classes. Trace each validation score back to the final row of its CSV log.
 
-Inspect the included training logs and dataset layout before setting up a reproduction.
+## Validation results
 
-## Getting started
+Each row shows the final epoch. Select a run to inspect its full history.
 
-Read the dataset and environment notes, then inspect the included result CSV files.
+| Run | Epochs | mAP50 | mAP50–95 |
+|---|---:|---:|---:|
+| [exp3](results/exp3/results.csv) | 20 | 47.60% | 27.33% |
+| [exp4](results/exp4/results.csv) | 50 | 71.02% | 45.04% |
+| [exp42](results/exp42/results.csv) | 100 | 80.96% | 53.02% |
+| [exp5_e200](results/exp5_e200/results.csv) | 200 | 84.93% | 56.55% |
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+## Quick start
 
-## Project entry point
+Explore the table immediately. To train, supply YOLO annotations in the class order defined by `dataset.yaml`.
 
-[train.py](train.py)
+```sh
+python train.py --check
+python -m pip install -r requirements.txt
+python train.py --epochs 1 --batch 2
+```
+
+Place images in `dataset/images/train` and `dataset/images/val`. Mirror those splits under `dataset/labels` with matching filename stems. The first command checks directories and the last runs one epoch.
+
+## Usage notes
+
+These are separate runs. Epoch count alone cannot explain differences. The original dataset, weights and complete training environment are unavailable.
+
+## Files and resources
+
+[train.py](train.py) · [dataset.yaml](dataset.yaml) · [summary.md](summary.md) · [Notices](NOTICE.md)

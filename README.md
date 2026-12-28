@@ -1,36 +1,23 @@
-# 道路垃圾检测实验 / road-litter-detection
+# 道路垃圾检测实验
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**用 YOLO11 研究 17 类道路垃圾检测，附训练入口与四组结果。**
+对照 4 组 YOLO11 实验，查看 17 类道路垃圾检测在不同训练轮次下的验证指标。每组数据都可追溯到原始 CSV。
 
-YOLO11 experiments for road litter recognition.
+## 验证集结果
 
-面向实验复盘，能对照训练配置和指标变化。
+每组取最后一轮。点击实验名查看逐轮记录。
 
-## 项目入口
+| 运行 | 轮次 | mAP50 | mAP50–95 |
+|---|---:|---:|---:|
+| [exp3](results/exp3/results.csv) | 20 | 47.60% | 27.33% |
+| [exp4](results/exp4/results.csv) | 50 | 71.02% | 45.04% |
+| [exp42](results/exp42/results.csv) | 100 | 80.96% | 53.02% |
+| [exp5_e200](results/exp5_e200/results.csv) | 200 | 84.93% | 56.55% |
 
-[train.py](train.py)
+## 快速开始
 
-## 当前范围
-
-交接包有训练记录，完整数据集需独立取得。
-
----
-
-<!-- catalog-intro-end -->
-## Road Litter Detection · 道路垃圾检测
-
-道路垃圾 17 类 YOLO11 实验，保留四组训练日志和 200 轮验证记录。
-
-Explore four YOLO11 training runs on a 17-class road litter dataset.
-
-200 轮实验最后一行的验证集 mAP50 为 **84.93%**，mAP50–95 为 **56.55%**。
-[各组实验结果和原始 CSV](summary.md) · [类别顺序](dataset.yaml)
-
-## 准备自己的数据
-
-按 dataset.yaml 类别顺序提供 YOLO 格式标注。数据放在 dataset/images/train、dataset/images/val 两个目录，标签对应 dataset/labels/train 和 dataset/labels/val。每张图片和标签使用相同的文件名主干。训练入口不附原始图片、预训练权重或上游整套源码。
+只看结果可以直接打开下表。重新训练时，先按 `dataset.yaml` 的类别顺序准备自己的 YOLO 标注。
 
 ```sh
 python train.py --check
@@ -38,4 +25,12 @@ python -m pip install -r requirements.txt
 python train.py --epochs 1 --batch 2
 ```
 
-第一步只检查目录存在性，最后一步执行一次短训练。通过 `--data` 指定其他数据根目录。可移植的入口使用 yolo11n.yaml，历史模型与本机硬件配置不完整，无法保证重现实验数值。见 [来源与授权](NOTICE.md)。
+把图片放进 `dataset/images/train` 和 `dataset/images/val`，标签放在对应的 `dataset/labels` 子目录，图片和标签同名。第一条命令检查目录，最后一条试跑一轮。
+
+## 使用说明
+
+历史记录来自不同实验，不能只凭轮次推断提升原因。原始数据、权重和完整训练环境未打包。
+
+## 相关文件
+
+[train.py](train.py) · [dataset.yaml](dataset.yaml) · [summary.md](summary.md) · [组件与许可](NOTICE.md)
