@@ -1,6 +1,8 @@
 # Road Litter Detection
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/road-litter-detection.html)
+
+## How do I compare four YOLO11 road litter runs using results.csv?
 
 Compare four YOLO11 experiments on 17 road litter classes. Trace each validation score back to the final row of its CSV log.
 
@@ -28,6 +30,8 @@ python train.py --epochs 1 --batch 2
 Place images in `dataset/images/train` and `dataset/images/val`. Mirror those splits under `dataset/labels` with matching filename stems. The first command checks directories and the last runs one epoch.
 
 ## Usage notes
+
+Checked epoch counts and two metrics in four CSV files. No retraining.
 
 These are separate runs. Epoch count alone cannot explain differences. The original dataset, weights and complete training environment are unavailable.
 
